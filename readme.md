@@ -25,6 +25,7 @@ Git42 is a powerful yet simple tool that helps developers manage multiple Git id
 - 🔄 **Seamless Switching**: Instantly switch between GitHub accounts with one command.
 - 🤖 **Automated SSH Key Handling**: Simplify authentication by automating SSH key management.
 - 💻 **Interactive CLI**: Enjoy an intuitive command-line interface for hassle-free configuration.
+- 🧹 **Easy Uninstallation**: Remove Git42 completely with a single command, including aliases and optional database cleanup.
 
 ## Prerequisites
 
@@ -41,11 +42,31 @@ Install Git42 automatically by running:
 bash <(curl -fsSL https://raw.githubusercontent.com/ababdelo/Git42/main/install.sh)
 ```
 
+The installer features a **live progress bar with an animated spinner**, dynamically adapting to your terminal width for a clean, single‑line refresh. If Git42 is already installed, you will be prompted with:
+
+- **(U)pdate** – pull the latest version.
+- **(R)emove & reinstall** – delete the old installation and start fresh.
+- **(C)lean remove** – completely uninstall Git42 (see [Uninstallation](#uninstallation) below).
+- **(S)kip** – exit without changes.
+
+## Uninstallation
+
+To completely remove Git42 from your system, run:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/ababdelo/Git42/main/uninstall.sh)
+```
+
+This script will:
+- Remove the `git42` alias from your `.bashrc`, `.zshrc`, and `.profile`.
+- Delete the installation directory (`~/.git42`).
+- Optionally clean up any leftover user database files in your home directory.
+
 ## Usage
 
 ### ➕ Adding a New User
 
-To add a new Git user profile, execute the following command:
+To add a new Git user profile, execute:
 
 ```bash
 git42 add
@@ -57,11 +78,11 @@ You will be prompted to enter:
 - Git email
 - SSH key path
 
-Once entered, this user’s information is saved, and you can switch to them without re-entering these details in the future.
+Once entered, this user's information is saved, and you can switch to them without re-entering these details in the future.
 
 ### ❌ Removing a User
 
-To delete a user profile, use the following command:
+To delete a user profile, use:
 
 ```bash
 git42 rm <user_id>
@@ -71,7 +92,7 @@ This will permanently remove the specified user from the database.
 
 ### ✏️ Editing a User
 
-To modify a user’s details, such as username, email, or SSH key, run:
+To modify a user's details, such as username, email, or SSH key, run:
 
 ```bash
 git42 edit <user_id>
@@ -97,11 +118,11 @@ This command:
 
 1. Clears all currently added SSH keys.
 2. Adds the selected user's SSH key to the SSH agent.
-3. Update the global Git configuration to reflect the chosen user’s details.
+3. Update the global Git configuration to reflect the chosen user's details.
 
 ### 🟢 Displaying Active User
 
-To display the currently active Git user, use the following command:
+To display the currently active Git user, use:
 
 ```bash
 git42 active
@@ -111,10 +132,10 @@ This command will show the user that is currently set as the active Git user for
 
 ### 🛠️ Updating Configuration
 
-To adjust Git42’s configuration settings, run:
+To adjust Git42's configuration settings, run:
 
 ```bash
-git42 config 
+git42 config
 ```
 
 You will be prompted to select an option from the available choices, such as:
@@ -123,8 +144,13 @@ You will be prompted to select an option from the available choices, such as:
 
 Note: This feature is still in beta and currently only supports updating the database location.
 
-## ⚠️ IMPORTANT TO KNOW:
+## ⚠️ IMPORTANT TO KNOW
+
 Git42 requires an active SSH agent with its environment variables (especially `SSH_AUTH_SOCK`) exported in your current shell. You only need to start the SSH agent once per shell session. Once running, you can use Git42 commands without restarting the agent. However, if you open a new shell, remember to start the SSH agent again by running:
+
+```bash
+eval $(ssh-agent -s)
+```
 
 ## Troubleshooting
 
@@ -140,7 +166,7 @@ This project is licensed under the **ED42 Non-Commercial License v1.0**. See the
 
 Contributions and suggestions to enhance this project are welcome! Please feel free to submit a pull request or open an issue.
 
-##  ☎️ Contact
+## ☎️ Contact
 
 For any inquiries or collaboration opportunities, please reach out to me at:
 
